@@ -1,0 +1,99 @@
+name: Agent task (Muse → Copilot)
+description: A scoped, executable task for the Copilot coding agent, written/reviewed by Muse.
+title: "[Task] "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One issue = one PR-sized change. If acceptance criteria cannot be checked objectively, the issue is not `copilot-ready` yet.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What user-visible or technical outcome should exist when this is done? One or two sentences.
+      placeholder: "Players who reload mid-puzzle keep their guesses and result for that date."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / evidence
+      description: Why this matters, how it was observed, links, screenshots, or reproduction steps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Copilot must map each one to evidence in the PR description.
+      placeholder: |
+        - [ ] Reloading today's puzzle restores guesses, hint state, and win/loss result.
+        - [ ] Archive puzzles restore their own state independently.
+        - [ ] No account or server storage is required.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope — in / out
+      description: Explicitly list what is in scope and what must not be changed in this PR.
+      placeholder: |
+        In: local persistence for daily + archive state.
+        Out: accounts, streaks UI, share text, dataset changes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: target-files
+    attributes:
+      label: Likely target files / areas
+      description: Best-known starting points. Copilot may touch other files only if necessary and must explain why in the PR.
+    validations:
+      required: false
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Product, data, accessibility, performance, compatibility, or design constraints that must hold.
+      placeholder: |
+        - Do not change the daily answer selection or reset timezone in this PR.
+        - Do not change track dataset values without a cited source in the PR.
+        - Keyboard and screen-reader behaviour must not regress.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: Exact checks Copilot should run and manual scenarios to exercise.
+      placeholder: |
+        - Run the repo test/build commands from .github/copilot-instructions.md.
+        - Manually verify: fresh puzzle, reload mid-game, reload after win, reload after loss, archive puzzle.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - Low — isolated UI/copy
+        - Medium — game state or data display
+        - High — daily selection, dataset, storage schema, deployment
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Open questions / decisions needed
+      description: If anything here needs a product decision, do not label copilot-ready until resolved.
+    validations:
+      required: false
